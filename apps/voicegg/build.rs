@@ -12,7 +12,12 @@ fn ico(sizes: &[u32]) -> Vec<u8> {
             }
             let pixels = rgba(s, [0x7f, 0xd6, 0xc2], [0x0a, 0x1f, 0x1b], Glyph::Clean);
             for row in pixels.chunks_exact(s as usize * 4).rev() {
-                b.extend(row.chunks_exact(4).flat_map(|p| [p[2], p[1], p[0], p[3]]));
+                b.extend(
+                    row.as_chunks::<4>()
+                        .0
+                        .iter()
+                        .flat_map(|p| [p[2], p[1], p[0], p[3]]),
+                );
             }
             b.resize(b.len() + (s.div_ceil(32) * 4 * s) as usize, 0); // mask: alpha decides
             b

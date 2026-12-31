@@ -146,7 +146,9 @@ impl Drop for Listening {
 
 fn make_icon(rgba: &[u8]) -> Option<HICON> {
     let bgra: Vec<u8> = rgba
-        .chunks_exact(4)
+        .as_chunks::<4>()
+        .0
+        .iter()
         .flat_map(|p| [p[2], p[1], p[0], p[3]])
         .collect();
     if bgra.len() != 32 * 32 * 4 {

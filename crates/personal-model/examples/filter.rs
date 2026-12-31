@@ -7,8 +7,10 @@ fn main() {
     let a: Vec<String> = std::env::args().collect();
     let x: Vec<f32> = fs::read(&a[2])
         .unwrap()
-        .chunks_exact(4)
-        .map(|b| f32::from_le_bytes(b.try_into().unwrap()))
+        .as_chunks::<4>()
+        .0
+        .iter()
+        .map(|b| f32::from_le_bytes(*b))
         .collect();
     let mut p = Pipeline::new(Some(Box::new(
         PersonalModel::load(Path::new(&a[1])).unwrap(),

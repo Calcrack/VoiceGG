@@ -191,7 +191,13 @@ impl NoiseModel for PersonalModel {
         self.forward
             .process(&mut self.frame, &mut self.spectrum)
             .map_err(err)?;
-        for (pair, c) in self.interleaved.chunks_exact_mut(2).zip(&self.spectrum) {
+        for (pair, c) in self
+            .interleaved
+            .as_chunks_mut::<2>()
+            .0
+            .iter_mut()
+            .zip(&self.spectrum)
+        {
             pair.copy_from_slice(&[c.re, c.im]);
         }
         {
@@ -211,7 +217,7 @@ impl NoiseModel for PersonalModel {
             if y.len() != BINS * 2 {
                 return Err(err("Unexpected model output"));
             }
-            for (c, pair) in self.spectrum.iter_mut().zip(y.chunks_exact(2)) {
+            for (c, pair) in self.spectrum.iter_mut().zip(y.as_chunks::<2>().0.iter()) {
                 *c = Complex32::new(pair[0], pair[1]);
             }
             for s in &mut self.states {

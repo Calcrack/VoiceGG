@@ -8,8 +8,10 @@ fn main() {
     let a: Vec<String> = std::env::args().collect();
     let bytes = std::fs::read(&a[2]).unwrap();
     let mut x: Vec<f32> = bytes
-        .chunks_exact(4)
-        .map(|b| f32::from_le_bytes(b.try_into().unwrap()))
+        .as_chunks::<4>()
+        .0
+        .iter()
+        .map(|b| f32::from_le_bytes(*b))
         .collect();
     x.truncate(x.len() / 960 * 960); // whole hops, so every turn lines up
     let turns = (a[1].parse::<f64>().unwrap() * 3_600.0 * 48_000.0 / x.len() as f64) as usize;
