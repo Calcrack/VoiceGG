@@ -10,11 +10,12 @@ BASE="-O3 -std=gnu11 -Iinclude -Isrc -Isrc/internal -fno-math-errno -fno-trappin
 A="-mavx2 -mfma"
 for f in src/*.c src/nn/*.c src/qgemm/*.c src/winograd/*.c src/qgemm/x86/*.c src/fft/fft_avx2.c src/fft/fft_avx512.c; do
   b=$(basename "$f" .c)
-  # Each instruction set only where the program has already checked for it.
+  # Each instruction set only where the program has already checked for it. AVX-512 processors
+  # need not have AVX-VNNI (Intel Ice Lake to Rocket Lake, AMD Zen 4): never mix them.
   case $b in
     qgemm_avx2|fft_avx2) X=$A ;;
     qgemm_avxvnni) X="$A -mavxvnni" ;;
-    qgemm_avx512vnni|fft_avx512) X="$A -mavxvnni -mavx512f -mavx512bw -mavx512vl -mavx512vnni" ;;
+    qgemm_avx512vnni|fft_avx512) X="$A -mavx512f -mavx512bw -mavx512vl -mavx512vnni" ;;
     fe_winograd|qgemm_quant|fe_activations|fe_attention|fe_engine|fe_gru|fe_qgemm|fe_sgemm|fe_stft|fe_vec) X="$A -mf16c" ;;
     *) X= ;;
   esac
