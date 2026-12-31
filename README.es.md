@@ -1,9 +1,12 @@
 # VoiceGG
 
-*Tu voz, sin el ruido.* · [English](README.md)
+*La IA de SteelSeries Sonar para tu micrófono, sin GG abierto ni periféricos SteelSeries.* · [English](README.md)
 
-Una app pequeña y nativa para Windows que limpia tu micrófono con IA y entrega el resultado a Discord, OBS o cualquier
-otro programa como un micrófono virtual. Todo ocurre en tu PC.
+VoiceGG nació para eso: usar la cancelación de ruido con IA de **SteelSeries Sonar** (SteelSeries **GG**, de ahí el
+nombre) en una app pequeña y nativa para Windows, que entrega tu voz limpia a Discord, OBS o cualquier otro programa
+como un micrófono virtual. Importas el modelo de tu propio SteelSeries GG con un botón y todo ocurre en tu PC.
+
+VoiceGG no incluye el modelo de Sonar. Mientras no lo importes funciona con una IA libre, FastEnhancer.
 
 > **0.1.0-alpha.** Versión temprana de prueba: funciona en el PC de su autor y casi no se ha probado en otros.
 > [**Descarga la versión portable**](https://github.com/Calcrack/VoiceGG/releases).
@@ -19,13 +22,13 @@ otro programa como un micrófono virtual. Todo ocurre en tu PC.
 - Cualquier micrófono que Windows reconozca.
 - [VB-CABLE](https://www.vb-cable.com), el micrófono virtual. La app lo descarga de VB-Audio cuando lo pides; necesita
   permiso de administrador una vez.
-- IA incluida: [FastEnhancer](https://github.com/aask1357/fastenhancer) y dos modelos basados en él, *Medium v9* y
+- **SteelSeries GG** instalado, o tu archivo `Sonar.APO.dll`, para usar Sonar: mira más abajo.
+- Sin Sonar: trae [FastEnhancer](https://github.com/aask1357/fastenhancer) y dos modelos basados en él, *Medium v9* y
   *Tono 9*. **Sus autores avisan de que se entrenó en parte con datos no comerciales**: si ganas dinero con tus
   directos, usarlo es bajo tu responsabilidad. [Comparación](docs/MODEL_COMPARISON.md).
-- Opcional: el modelo de **SteelSeries Sonar**, si tienes SteelSeries GG. VoiceGG no lo incluye: mira más abajo.
 - Unos 30 MB de memoria para el motor y 110 MB con la ventana abierta.
 
-## Usar el modelo de Sonar (opcional)
+## Usar Sonar
 En **Ajustes > Audio**, pulsa **Importar de SteelSeries**, o **Elegir archivo** y selecciona tu `Sonar.APO.dll` (suele
 estar en `C:\Program Files\SteelSeries\GG\apps\sonar\driver\apoDriverPackage`). El archivo no sale de tu PC: VoiceGG
 guarda una copia en `%LOCALAPPDATA%\VoiceGG`, lee el modelo como datos y nunca lo ejecuta. Es de SteelSeries, y te toca
@@ -33,7 +36,8 @@ a ti comprobar si sus condiciones permiten este uso.
 
 ## Uso
 1. Abre `VoiceGG.exe` y sigue lo que te pida.
-2. Pulsa **Encender**.
+2. Importa Sonar (arriba) y elígelo como modelo en la pantalla principal.
+   Pulsa **Encender**.
 3. En Discord elige **VoiceGG - Microphone** como dispositivo de entrada y apaga su propia supresión de ruido.
 
 Si ya tenías VB-CABLE, seguirá llamándose *CABLE Output* hasta que pulses **Renombrar** en Ajustes. Es VB-CABLE,
