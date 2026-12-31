@@ -1,0 +1,17 @@
+[package]
+name = "voicegg-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+# Development only: a delay that exercises the pipeline WITHOUT suppressing noise.
+test-provider = []
+
+[dependencies]
+open-models = { path = "../../crates/open-models" }
+personal-model = { path = "../../crates/personal-model" }
+rtrb = "0.4"
+serde_json.workspace = true
+voicegg-core.workspace = true
+voicegg-windows.workspace = true

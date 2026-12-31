@@ -1,0 +1,13 @@
+[package]
+name = "personal-model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+open-models = { path = "../open-models" }
+ort = "=2.0.0-rc.15"
+realfft = "3"
+serde_json.workspace = true
+voicegg-core.workspace = true

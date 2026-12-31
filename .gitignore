@@ -1,0 +1,7 @@
+/target
+*.dll
+*.onnx
+*.wav
+/app
+/dist
+!/crates/open-models/models/*.onnx

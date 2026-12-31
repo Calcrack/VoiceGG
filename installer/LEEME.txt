@@ -1,0 +1,23 @@
+VoiceGG portable
+================
+ES
+1. Descomprime la carpeta donde quieras y abre VoiceGG.exe.
+2. La app te guía para instalar el cable virtual (VB-CABLE). Es un controlador de Windows: necesita
+   instalarse una vez y pide permiso de administrador. No puede ser "portable".
+3. Ya trae IA incluida (FastEnhancer M). Para usar Sonar, ve a Ajustes > Audio e impórtalo de tu
+   SteelSeries GG o elige tu archivo Sonar.APO.dll. VoiceGG no lo incluye.
+4. En Discord elige "VoiceGG - Microphone" como micrófono.
+Los ajustes y la copia del modelo se guardan en %LOCALAPPDATA%\VoiceGG.
+VB-CABLE es de VB-Audio (www.vb-cable.com). Es donationware: toda aportación es bienvenida.
+Para quitarlo: desactiva "Iniciar con Windows", sal por completo y borra ambas carpetas.
+
+EN
+1. Unzip the folder anywhere and open VoiceGG.exe.
+2. The app guides you through installing the virtual cable (VB-CABLE). It is a Windows driver: it must
+   be installed once and asks for administrator permission. It cannot be "portable".
+3. AI is included (FastEnhancer M). To use Sonar, go to Settings > Audio and import it from your
+   SteelSeries GG or choose your Sonar.APO.dll. VoiceGG does not include it.
+4. In Discord choose "VoiceGG - Microphone" as the microphone.
+Settings and the copy of the model are kept in %LOCALAPPDATA%\VoiceGG.
+VB-CABLE is by VB-Audio (www.vb-cable.com). VB-CABLE is a donationware, all participations are welcome.
+To remove it: turn off "Start with Windows", quit completely and delete both folders.
