@@ -9,7 +9,9 @@ como un micrófono virtual. Importas el modelo de tu propio SteelSeries GG con u
 VoiceGG no incluye el modelo de Sonar. Mientras no lo importes funciona con una IA libre, FastEnhancer.
 
 > **0.1.0-alpha.** Versión temprana de prueba: funciona en el PC de su autor y casi no se ha probado en otros.
-> [**Descarga la versión portable**](https://github.com/Calcrack/VoiceGG/releases).
+>
+> ## [⬇️ Descargar VoiceGG para Windows](https://github.com/Calcrack/VoiceGG/releases/latest/download/VoiceGG-Portable-x64.zip)
+> Descomprime el .zip y abre `VoiceGG.exe`.
 
 | | |
 |---|---|
